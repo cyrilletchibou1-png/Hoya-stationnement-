@@ -1,0 +1,137 @@
+@import "tailwindcss";
+@plugin "daisyui" {
+  themes: false;
+}
+
+@plugin "daisyui/theme" {
+  name: "hoya";
+  default: true;
+  prefersdark: false;
+  color-scheme: light;
+
+  --color-base-100: #ffffff;
+  --color-base-200: #f6f6f4;
+  --color-base-300: #e7e7e2;
+  --color-base-content: #111111;
+  --color-primary: #facc15;
+  --color-primary-content: #111111;
+  --color-secondary: #c81e1e;
+  --color-secondary-content: #ffffff;
+  --color-accent: #111111;
+  --color-accent-content: #facc15;
+  --color-neutral: #111111;
+  --color-neutral-content: #ffffff;
+  --color-info: #1d4ed8;
+  --color-info-content: #ffffff;
+  --color-success: #15803d;
+  --color-success-content: #ffffff;
+  --color-warning: #c2410c;
+  --color-warning-content: #ffffff;
+  --color-error: #991b1b;
+  --color-error-content: #ffffff;
+
+  --radius-selector: 1rem;
+  --radius-field: 0.75rem;
+  --radius-box: 1.25rem;
+  --border: 1px;
+}
+
+@plugin "daisyui/theme" {
+  name: "hoya-dark";
+  default: false;
+  prefersdark: true;
+  color-scheme: dark;
+
+  --color-base-100: #0b0b0c;
+  --color-base-200: #151517;
+  --color-base-300: #27272a;
+  --color-base-content: #f4f4f5;
+  --color-primary: #facc15;
+  --color-primary-content: #111111;
+  --color-secondary: #f87171;
+  --color-secondary-content: #1a0505;
+  --color-accent: #facc15;
+  --color-accent-content: #111111;
+  --color-neutral: #27272a;
+  --color-neutral-content: #f4f4f5;
+  --color-info: #60a5fa;
+  --color-info-content: #06122b;
+  --color-success: #4ade80;
+  --color-success-content: #052e12;
+  --color-warning: #fb923c;
+  --color-warning-content: #2a1003;
+  --color-error: #fca5a5;
+  --color-error-content: #2a0505;
+
+  --radius-selector: 1rem;
+  --radius-field: 0.75rem;
+  --radius-box: 1.25rem;
+  --border: 1px;
+}
+
+@theme inline {
+  --font-sans: var(--police-sans), system-ui, sans-serif;
+  --font-serif: var(--police-serif), Georgia, serif;
+}
+
+/* Barre de la page (OverlayScrollbars) : curseur net, sans halo ni flou */
+.os-scrollbar.hoya-scrollbar {
+  --os-size: 14px;
+  --os-padding-perpendicular: 4px;
+  --os-padding-axis: 4px;
+  --os-track-bg: transparent;
+  --os-handle-bg: var(--color-primary);
+  --os-handle-bg-hover: var(--color-primary);
+  --os-handle-bg-active: var(--color-primary);
+  --os-handle-border: 1px solid color-mix(in oklab, var(--color-base-content) 45%, transparent);
+  --os-handle-border-hover: 1px solid var(--color-base-content);
+  --os-handle-border-active: 1px solid var(--color-base-content);
+  --os-handle-border-radius: 999px;
+}
+
+/* Traces derrière le curseur, comme un marquage au sol, effacées à l’arrêt */
+.hoya-scrollbar.os-scrollbar-vertical .os-scrollbar-handle::after {
+  content: "";
+  position: absolute;
+  left: 1px;
+  right: 1px;
+  height: 4rem;
+  background: repeating-linear-gradient(
+    color-mix(in oklab, var(--color-primary) 80%, var(--color-base-content)) 0 5px,
+    transparent 5px 10px);
+  opacity: 0;
+  transition: opacity 0.6s ease-out;
+  pointer-events: none;
+}
+/* Vers le bas, les traces sont au-dessus ; vers le haut, en dessous */
+html[data-sens="bas"] .hoya-scrollbar.os-scrollbar-vertical .os-scrollbar-handle::after {
+  bottom: calc(100% + 4px);
+  mask-image: linear-gradient(transparent, #000);
+}
+html[data-sens="haut"] .hoya-scrollbar.os-scrollbar-vertical .os-scrollbar-handle::after {
+  top: calc(100% + 4px);
+  mask-image: linear-gradient(#000, transparent);
+}
+html[data-defile] .hoya-scrollbar.os-scrollbar-vertical .os-scrollbar-handle::after {
+  opacity: 1;
+  transition: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .hoya-scrollbar .os-scrollbar-handle::after { display: none; }
+}
+
+/* Zones qui défilent à l’intérieur : même curseur, plus discret */
+::-webkit-scrollbar { width: 10px; height: 10px; background: transparent; }
+::-webkit-scrollbar-button { display: none; }
+::-webkit-scrollbar-track, ::-webkit-scrollbar-corner { background: transparent; }
+::-webkit-scrollbar-thumb {
+  border: 3px solid transparent;
+  border-radius: 999px;
+  background: color-mix(in oklab, var(--color-base-content) 22%, transparent) padding-box;
+}
+::-webkit-scrollbar-thumb:hover { background-color: var(--color-primary); }
+
+/* Firefox uniquement */
+@supports not selector(::-webkit-scrollbar) {
+  * { scrollbar-width: thin; scrollbar-color: color-mix(in oklab, var(--color-base-content) 30%, transparent) transparent; }
+}

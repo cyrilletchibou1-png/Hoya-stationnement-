@@ -1,0 +1,23 @@
+/* Fond de carte adouci : les rues restent lisibles, les épingles ressortent */
+.carte .leaflet-tile-pane { filter: saturate(0.35) brightness(1.04) contrast(0.95); }
+[data-theme="dark"] .carte .leaflet-tile-pane { filter: invert(1) hue-rotate(180deg) saturate(0.3) brightness(0.9); }
+
+.carte .trajet { stroke: var(--color-primary); }
+.carte .trajet-bord { stroke: var(--color-base-100); }
+
+.carte .etiquette {
+  border: 0;
+  border-radius: 999px;
+  padding: 5px 12px;
+  background: var(--color-neutral);
+  color: var(--color-neutral-content);
+  font-weight: 700;
+}
+.carte .etiquette::before { border-top-color: var(--color-neutral); }
+
+.carte .leaflet-control-zoom { border: 0; border-radius: 14px; overflow: hidden; }
+.carte .leaflet-control-zoom a { width: 38px; height: 38px; line-height: 38px; border-color: var(--color-base-200); background: var(--color-base-100); color: var(--color-base-content); }
+.carte .leaflet-control-attribution { border-radius: 8px 0 0 0; font-size: 10px; opacity: 0.8; }
+
+/* Aucune ombre sur la carte */
+.carte .leaflet-control, .carte .leaflet-bar, .carte .leaflet-tooltip { box-shadow: none; }
